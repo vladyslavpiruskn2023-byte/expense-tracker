@@ -1,25 +1,51 @@
 {
   "expo": {
-    "name": "expense-tracker",
+    "name": "Трекер витрат",
     "slug": "expense-tracker",
+    "scheme": "expensetracker",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "ua.lpnu.pirus.expensetracker",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Face ID захищає доступ до налаштувань бюджету та PIN-коду."
+      }
     },
     "android": {
+      "package": "ua.lpnu.pirus.expensetracker",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.USE_BIOMETRIC"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-sqlite",
+      "expo-background-task",
+      "expo-image",
+      "expo-notifications",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Face ID захищає доступ до налаштувань бюджету та PIN-коду."
+        }
+      ],
+      "expo-asset"
+    ]
   }
 }
